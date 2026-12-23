@@ -1,0 +1,13 @@
+[Unit]
+Description=Google Drive laptop backup (rclone mount)
+Documentation=https://rclone.org/commands/rclone_mount/
+
+[Service]
+Type=notify
+ExecStartPre=/usr/bin/mkdir -p %h/GoogleDrive-Laptop
+ExecStart=/usr/bin/rclone mount gdrive: %h/GoogleDrive-Laptop --drive-root-folder-id=YOUR_LAPTOP_FOLDER_ID --vfs-cache-mode full --config=%h/.config/rclone/rclone.conf --cache-dir=%h/.cache/rclone-laptop
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

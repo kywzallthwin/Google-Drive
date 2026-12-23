@@ -1,0 +1,13 @@
+[Unit]
+Description=Google Drive (rclone mount)
+Documentation=https://rclone.org/commands/rclone_mount/
+
+[Service]
+Type=notify
+ExecStartPre=/usr/bin/mkdir -p %h/GoogleDrive
+ExecStart=/usr/bin/rclone mount gdrive: %h/GoogleDrive --vfs-cache-mode full --config=%h/.config/rclone/rclone.conf --cache-dir=%h/.cache/rclone
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target
