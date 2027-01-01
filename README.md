@@ -1,12 +1,21 @@
 # Google Drive with rclone
 
-This repository records my working rclone Google Drive setup on Fedora with KDE/Dolphin.
+This repository records my working rclone Google Drive setup, developed and tested on Fedora 45 with KDE Plasma. The services are desktop-independent; KDE/Dolphin is not required.
 
 - **My Drive** is mounted at `~/GoogleDrive`
 - **Computers → My Laptop** is mounted at `~/GoogleDrive-Laptop`
 - Both mounts start automatically at login through systemd user services
 
 > Never commit `~/.config/rclone/rclone.conf`. It contains OAuth tokens and client secrets.
+
+## Compatibility
+
+- **Tested:** Fedora 45, KDE Plasma 6.8.4 on Wayland, systemd 262, rclone 1.76.1.
+- **Expected to work:** other systemd-based Linux distributions with rclone installed at `/usr/bin/rclone`, including Fedora, Arch Linux, openSUSE, Debian, and Ubuntu.
+- **Desktop environments:** desktop-independent. KDE Plasma, GNOME, XFCE, Cinnamon, MATE, LXQt, and others should work; KDE/Dolphin is not required.
+- **Not supported as-is:** non-systemd distributions, macOS/BSD, and NixOS/Guix or custom rclone paths unless the unit files are adjusted.
+
+Only Fedora 45 KDE Plasma 6.8.4 Wayland has been tested; other distributions and desktops are expected to work where the requirements are met.
 
 ## Prerequisites
 
